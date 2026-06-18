@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"> 
+      
+ 
+    <h:head>
+        <title>REGISTRO ENTRE PARES</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link href="estilos/estilo_coevaluacion.css" rel="stylesheet" type="text/css"/>
+         <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+           <a href="/sys_evaluacion_ista">PAGINA PRINCIPAL</a>    
+    </h:head>
+    
+       <h:graphicImage  width="150" height="100"  style="float:right;" library="imagenes" name="2.png"  />
+   
+    <body>
+        
+  <div class="container weell2" id="contenedor2"> 
+       
+      <h:form id="registro"  style="width:100%; font-size:12px"  > 
+       <center> <h1>REGISTRO DE PAR PARA EVALUACIÓN ENTRE PARES</h1></center> 
+          <br></br>
+          <div id="contenedor"> 
+          <left>
+              
+         
+            <p:outputLabel  value="Periodo: " />  
+            <p:selectOneMenu id="periodo_eval" value="#{bean_eval_directivo.peri_cod}"  effect="fold" filter="true"  >
+            <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />
+            <f:selectItems value="#{auto_evaluacion_config.obj_perio_eval.list_periodo}" var="com" itemLabel="#{com.perio_nom}  " itemValue="#{com.perio_cod}"/>            
+             <p:ajax update="uni_eval_pro,tabla1" listener="#{bean_eval_directivo.cargar_datos_unida_orga()}" event="change"/>
+             </p:selectOneMenu> 
+              <br></br>
+               <br></br>
+               
+            <p:outputLabel  value="Direccion o Gestion: " />  
+            <p:selectOneMenu id="uni_eval_pro" disabled="#{bean_eval_directivo.unidad_gestion}" value="#{bean_eval_directivo.secuancia_unidad_gestion}"  effect="fold" filter="true"  >
+            <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="0" /> 
+            <f:selectItems value="#{bean_eval_directivo.obj_direc_gest_docente.list_nivel_unidad_orga_docente}" var="doc_eval_p" itemLabel=" #{doc_eval_p.profe_nom }/ #{doc_eval_p.unidad_orga_nom} " itemValue="#{doc_eval_p.secuencia}"/>                      
+            <p:ajax update="tabla1,periodo,Guardar_to,uni_eval_pro" event="change" listener="#{bean_eval_directivo.cargar_segun_carrera()}"/>
+            </p:selectOneMenu> 
+
+                <br></br>
+               <br></br>
+            <p:outputLabel  value="Carreras: " />  
+            <p:selectOneMenu id="periodo" value="#{bean_eval_directivo.cod_periodo_car}"  disabled="#{bean_eval_directivo.carreras_estado}" effect="fold" filter="true"  >
+            <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />
+            <f:selectItems value="#{bean_eval_directivo.obj_carrera.lis_peri_mate}" var="com" itemLabel="#{com.nom_carrera} - #{com.fech_ini} / #{com.fecha_fin} " itemValue="#{com.cod_periodo}"/>            
+            <p:ajax update="tabla1,uni_eval_pro,Guardar_to" listener="#{bean_eval_directivo.carreras()}" event="change"/>
+            </p:selectOneMenu> 
+                  </left>
+          
+     
+        </div>
+              <br></br>
+                 <br></br>
+                 <center> 
+         <p:dataTable   id="tabla1" var="com" value="#{bean_eval_directivo.obj_pefe_carrera.lis_peri_mate_coeval}"   style="width:90%"  >
+         <p:column headerText="Docente Evaluado" style="vertical-align: top; font-size:18px"  width="100" >
+         <center> <b><h:outputText value="#{com.per_primerapellido} #{com.per_segundoapellido} #{com.per_primernombre} #{com.per_segundonombre}" /> </b> </center>                          
+         </p:column>
+         <p:column headerText="Docente Evaluador" style="vertical-align: top; font-size:18px" width="100" >
+         <p:selectOneMenu id="console" value="#{com.profe_cod_evaluado}" effect="fold" filter="true">
+         <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />
+         <f:selectItem itemLabel="No Evalua" itemValue="0" />
+         <f:selectItems value="#{bean_eval_directivo.lis_data_profes}" var="com1" itemLabel="#{com1.apes_noms}" itemValue="#{com1.profe_codigo}"/>                      
+         </p:selectOneMenu>
+         </p:column>
+        </p:dataTable>
+                     </center>
+                 <br> </br>
+            <center> 
+                <p:commandButton id="Guardar_to" disabled="#{bean_eval_directivo.boton_guardar}"  update="uni_eval_pro,Guardar_to,tabla1,periodo" action="#{bean_eval_directivo.guradar_coevalu()}" value="Guardar y Siguiente"> </p:commandButton>       
+      </center>
+    
+      
+      </h:form>   
+        
+  </div>
+    </body>
+</html>

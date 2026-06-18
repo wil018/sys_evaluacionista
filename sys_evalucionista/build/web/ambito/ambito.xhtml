@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+      <p:layout fullPage="true">
+
+              <p:layoutUnit position="north"  size="50" resizable="true" closable="true" collapsible="true">
+                        menu
+              </p:layoutUnit>
+           <p:layoutUnit position="center" style="background-color: black;">
+               <center>
+               <br></br>
+                <p:outputLabel  for="@next" value="SELECCIONE" style="font-weight:bold" /> 
+               <br></br>
+               
+           <p:selectOneMenu id="console" value="#{selectOneMenuView.console}" style="width:125px">
+            <f:selectItem itemLabel="Select One" itemValue="" />
+            <f:selectItem itemLabel="Profesor" itemValue="1" />
+            <f:selectItem itemLabel="Estudiante" itemValue="2" />
+            <f:selectItem itemLabel="Adminitrativo" itemValue="3" />
+        </p:selectOneMenu>
+          <br></br>
+          <br></br>
+               
+              </center>      
+                    <p:outputLabel  for="@next" value=" LISTADO DE AMBITOS " style="font-weight:bold" />
+                   
+                 &nbsp   
+                 
+                 <p:dataTable var="obj" value="#{bean_ambito.obj_colec_ambito.listado_ambito}" style="width:98%" rows="5" lazy="true" paginator="true"  >
+                        <p:column headerText="Codigo">
+                            <h:outputText value="#{obj.ambito_cod}" />
+                        </p:column>
+                        <p:column headerText="Ambito">
+                             <h:outputText value="#{obj.nom}" />
+                        </p:column>
+                        <p:column headerText="Lea las pregutas detenidamente ">
+                            
+                            
+                            
+                        </p:column>
+                        <p:column headerText="nota ">
+                         <p:selectOneRadio id="console" value="#{radioView.console}">
+                            <f:selectItem itemLabel="Xbox One" itemValue="Xbox One" />
+                            <f:selectItem itemLabel="PS4" itemValue="PS4" />
+                            <f:selectItem itemLabel="Wii U" itemValue="Wii U" />
+                        </p:selectOneRadio>
+                        </p:column>
+                    </p:dataTable>
+                    
+                </p:layoutUnit>
+
+            </p:layout>
+       
+      <!--  <h:link outcome="welcomePrimefaces" value="Primefaces welcome page" /> -->
+    </h:body>
+</html>
+

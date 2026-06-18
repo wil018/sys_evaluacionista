@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+    <h:head>
+        <title>DATOS EVALAUCION ISTA</title>
+      
+           <a href="/sys_evaluacion_ista">PAGINA PRINCIPAL</a>    
+    </h:head>
+      <h:graphicImage  width="150" height="100"  style="float:right;" library="imagenes" name="2.png"  />
+    
+    <h:body >
+         <a name="arriba"></a>
+        <h:form  style="width:100%; font-size:12px" >
+          
+          
+            <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+            <br></br>
+            <br></br>
+
+             <center>
+                <h1>Lista de Estudiantes por Docente</h1>
+             
+            <!-- Seccion de Docente -->
+              <br></br>
+              
+                <p:outputLabel for="console" value="Docentes :" />  
+                <p:selectOneMenu id="console" value="#{bean_evaluacion.cedula}"  effect="fold" filter="true"  >
+                <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />
+                <f:selectItems value="#{bean_evaluacion.obj_profe_list.listado_eval_profe }" var="com" itemLabel="#{com.per_primerapellido} #{com.per_segundoapellido} #{com.per_primernombre} #{com.per_segundonombre}" itemValue="#{com.profe_codigo}"/>
+                <p:ajax update="materias" event="change" listener="#{bean_evaluacion.seleccion_profesor()}"/>
+                </p:selectOneMenu> 
+              <br></br>
+             <!-- <p:commandButton id="buscar" value="Buscar" update="materias"  action="#{bean_evaluacion.seleccion_profesor()}"></p:commandButton> -->
+                <br></br>
+                <p:dataTable   id="materias"  var="obj_est" value="#{bean_evaluacion.obj_eval_est.listado_eval_estu}" sortBy="#{obj_est.car_descripcion}"  style="width:80%; font-size:10px"  >  
+                    <p:column headerText="CARRERA"  groupRow="true" width="140" >
+                        <h:outputText value="#{obj_est.car_descripcion}" />                          
+                    </p:column>                   
+                    <p:column headerText="Jornadas"   groupRow="true"  width="60" >
+                         <h:outputText value="#{obj_est.jor_descripcion}" />                        
+                    </p:column>
+                    <p:column headerText="Materias Ciclo y Paralelo"  groupRow="true"  width="150" >
+                      <h:outputText value="#{obj_est.ciclo_paralelo}" />                        
+                    </p:column>
+                    <p:column headerText="Cedula del Estudiante"  groupRow="true" width="50" >
+                    <h:outputText value="#{obj_est.per_identificacion}" />                          
+                    </p:column>
+                    <p:column headerText="Estudiante Nombres y Apellidos"  groupRow="true" width="300" >
+                        <h:outputText value="#{obj_est.nom_ape_estu}" />                          
+                    </p:column>  
+                    
+                     <p:column headerText="Correo"  groupRow="true" width="300" >
+                        <h:outputText value="#{obj_est.per_correo}" />   
+                    </p:column>        
+                    <p:column headerText="Celular"  groupRow="true" width="300" >
+                        <h:outputText value="#{obj_est.per_celular}" />   
+                    </p:column>
+                    
+            </p:dataTable>  
+                
+                 <br></br>
+                <h:commandLink>
+                <p:commandButton title="Descargar en Excel" value="Descargar en Excel" />
+                <p:dataExporter type="xls" target="materias" fileName="lista_de_alumnos" />
+                </h:commandLink>
+            </center> 
+
+        </h:form>
+         <p align="right"   >
+           <a href="#arriba" style= "font-size:20px"> Arriba</a>  
+         </p> 
+    </h:body>
+</html>

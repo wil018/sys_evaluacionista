@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"> 
+      
+ 
+    <h:head>
+      
+       <center> <h1>AUTO EVALUACION</h1></center>
+             <br></br>
+            
+               <p:outputLabel    style="width: 200px; "  id="pro_fenom1" value="#{bean_auto_evlaucion.profe_nom_visible}"/>   
+           <br></br>
+              <a href="/sys_evaluacion_ista">PAGINA PRINCIPAL</a>    
+          
+    </h:head>
+       <h:graphicImage  width="150" height="100"  style="float:right;" library="imagenes" name="2.png"  />
+    <body>
+  <div class="container weell2" id="contenedor2"> 
+       
+      <h:form id="registro"  style="width:100%; font-size:12px"  > 
+      
+          <div id="contenedor"> 
+              <center>
+                  
+                 <p:outputLabel  value="USUARIO: " />  
+                 <p:inputText    style="width: 90px; "  id="Cedula" value="#{bean_auto_evlaucion.cedula}"/>
+                 &nbsp;
+             <p:outputLabel for="date" value="FECHA: " />
+             <p:inputMask id="date" value="#{bean_auto_evlaucion.fecha_naci}" mask="99/99/9999"/> 
+             <br></br>
+            <br></br>
+            <p:commandButton   action="#{bean_auto_evlaucion.buscar_cedula_fecha()}" disabled="#{bean_auto_evlaucion.estado_buscar}"   update="proy_tabla_val, compnetes,encon_cedula,pro_fenom1"  id="encon_cedula" value="Buscar Docente" >
+                   
+            </p:commandButton>       
+    <br></br>
+   
+           <br></br>
+
+           <p:dataTable   id="proy_tabla_val"    var="dato_eval" value="#{bean_auto_evlaucion.obj_eval_profe.lista_datos_eval_profe}"     style="width:60%" >                   
+               <p:column headerText="Unidad"   style="vertical-align: top; font-size:12px"  width="30" >
+                    <h:outputText value="#{dato_eval.unidad_orga_nom}" />                
+                        </p:column> 
+
+                <p:column headerText="Tipo evalaucion"   style="vertical-align: top; font-size:12px"  width="30" >
+                    <h:outputText value=" #{dato_eval.compo_nom} -> #{dato_eval.compo_des}" />                
+                        </p:column> 
+                </p:dataTable>
+           <br></br>
+               <br></br>
+              <p:outputLabel for="compnetes" value="Seleccione para Evaluar: " />  
+              <p:selectOneMenu id="compnetes"   value="#{bean_auto_evlaucion.index}" effect="fold" filter="true"  >
+              <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="0" />
+              <f:selectItems value="#{bean_auto_evlaucion.obj_eval_profe.lista_datos_eval_profe }" var="compo" itemLabel="#{compo.unidad_orga_nom} #{compo.compo_nom} #{compo.compo_des} " itemValue="#{compo.index}"/>
+              <p:ajax   update="t_notas_auto_e,tabla1,buscar" event="change"   listener="#{bean_auto_evlaucion.cargar_2}"/>
+            <!--oncomplete="PF('wdialogo').show()"-->
+              </p:selectOneMenu> 
+
+       
+           
+           <br></br> 
+             </center>     
+          </div>
+           
+            
+            <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+          
+         <!--  <p:commandButton id="opendialogo" value="Boton dialogo" onclick="PF('wdialogo').show();"  /-->
+         
+ 
+              <br></br>
+              
+                  <p:dialog closable="false" id="wdialogo" widgetVar="wdialogo" header="SELECCIONE LAS ACTIVIDADES QUE REALIZO" modal="true">
+                
+                      <p:dataTable   id="tabla1"  var="com" value="#{bean_auto_evlaucion.obj_actividades.list_actividade}"   style="width:100%" >                     
+                        <p:column headerText="ACTIVIDADES" style="vertical-align: top; font-size:12px" width="600" >
+                            <b><h:outputText value="#{com.acti_des}" /> </b>                          
+                        </p:column>
+                        <p:column headerText="Selecion" style="vertical-align: top; font-size:18px"  width="100" >
+                            <p:selectBooleanCheckbox value="#{com.selec}" itemLabel="" disabled="#{com.estado_check}"/>                
+                        </p:column>
+                    </p:dataTable> 
+               
+               <br></br>
+               <center>   
+                   <p:commandButton id="cerrar" update="compnetes" value="OK" onclick="PF('wdialogo').close();" action="#{bean_auto_evlaucion.sec_eval_activi()}"  /></center>  
+                </p:dialog>
+              
+                 <br></br>
+                 <center>
+                     
+             <p:dataTable   id="t_notas_auto_e"  var="car" value="#{bean_auto_evlaucion.obj_preguta_compo.list_pregunta}"    style="width:90%" sortBy="#{car.ambito_desc}" >       
+             <p:column headerText="FUNCIÓN" style="vertical-align: top; font-size:18px" groupRow="true" width="100" >
+                 <center> <b><h:outputText value="#{car.compo_des}" /> </b> </center>                          
+             </p:column>
+             <p:column headerText="Ambito"  groupRow="true" width="100" >
+                 <center> <b><h:outputText value="#{car.ambito_desc}" /> </b> </center>                          
+             </p:column>
+             <p:column id="fo" headerText="Pregunta" style="font-size:16px"  >
+                 <h:outputText value="#{car.pregunta_des}"  /> 
+             </p:column>
+             <p:column headerText="Calificacion"  width="390" >  
+             <h:panelGrid  columns="1"  style="margin-bottom:1px" cellpadding="1">
+                 <p:selectOneRadio id="city2" value="#{car.nota}" layout="responsive" columns="3" style="font-size:10px">
+                     <f:selectItems value="#{bean_auto_evlaucion.obj_valoracion.lista_valoracion}" var="obj" itemLabel="#{obj.valor_desc}" itemValue="#{obj.valor}"/>
+             </p:selectOneRadio>
+             </h:panelGrid>
+             </p:column>
+        </p:dataTable>
+  
+        </center>            
+
+       <center>  
+           <p:commandButton disabled="#{bean_auto_evlaucion.estado_guardar}" update="t_notas_auto_e,compnetes" id="buscar" value="Guardar y Siguiente" action="#{bean_auto_evlaucion.event_gurdar()}"></p:commandButton>       
+      </center>
+    
+      
+      </h:form>   
+        
+  </div>
+    </body>
+</html>

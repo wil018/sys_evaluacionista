@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+    <f:view contentType="text/html">
+        <h:head>
+            <f:facet name="first">
+                <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
+                <title>Sistema de Evaluacion </title>
+            </f:facet>
+        </h:head>
+
+        <h:body>
+            <h:form>
+                <p:layout fullPage="true">
+
+                <h:outputLabel>                Direccion               </h:outputLabel>     
+              
+                <p:layoutUnit position="south" size="100" closable="true" collapsible="true">
+                    
+                </p:layoutUnit>
+
+                <p:layoutUnit position="west" size="180" header="MENU" collapsible="true">
+                    <p:menu>
+                        <p:submenu label="Mantenimientos">
+                            <p:menuitem  disabled="true" value="Unidad Organizacional" url="faces/mantenimientos/mante_direc_gest.xhtml" />
+                             <p:menuitem  disabled="true" value="Proyectos" url="faces/mantenimientos/mante_proyectos.xhtml" /> 
+                            <p:menuitem  disabled="true" value="Actividades" url="faces/mantenimientos/auto_evaluacion_config.xhtml" />
+
+                        </p:submenu>
+                        <p:submenu label="Evaluaciones">
+                            <p:menuitem  disabled="false" value="Evaluacion Aulica"  url="faces/vista_aulica.xhtml" />
+                           <p:menuitem  disabled="false" value="Evaluación Directivos" url="faces/auto_evaluacion_Directivo.xhtml"/> 
+                            <p:menuitem  disabled="false" value="Pares"  url="faces/mantenimientos/coevaluacionentrepares_a.xhtml" />
+                         <p:menuitem  disabled="true" value="Autoevaluación/" url="faces/auto_evaluacion_N.xhtml" />
+                         <p:menuitem  disabled="true" value="Coevaluación" url="faces/coevaluacion.xhtml" />
+                          <p:menuitem disabled="false" value="Heteroevaluación" url="/faces/hetero_evlaiacion.xhtml" />
+                          
+                          
+                        </p:submenu>
+                        
+                         <p:submenu label="Listas">
+                            
+                            <p:menuitem disabled="true"  value="Lista de Estudiantes" url="/faces/list_estudiante_docente.xhtml" />
+                            <p:menuitem disabled="false" value="Estudiantes que no evalúan" url="faces/mantenimientos/lista_estudi_no_rinden eval.xhtml" />
+                           
+                           
+                            </p:submenu>
+
+                    </p:menu>
+                </p:layoutUnit>
+ 
+                <p:layoutUnit position="center">
+                    
+                    <br></br>
+            <br></br>
+            <br></br>
+            <br></br>
+            <br></br>
+            <br></br>
+            
+                    <center><h:graphicImage  width="350" height="200" library="imagenes" name="2.png" /></center> 
+                </p:layoutUnit>
+
+            </p:layout>
+</h:form>
+        </h:body>
+
+    </f:view>
+</html>
+

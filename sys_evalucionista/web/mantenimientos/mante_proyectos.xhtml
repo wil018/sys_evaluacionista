@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"> 
+     <h:head>
+          <title>MANTENIMIENTO DE PROYECTOS</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+         <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+      
+    </h:head>
+    <body>
+      
+        <h:form style="width:100%; font-size:12px"  >
+            <p:panel  id="basic" header="MANTENIMIENTO DE PROYECTOS"  style=" width:80%">
+              <br></br>
+                <p:outputLabel  value="NOMBRE DEl PROYECTO: " />  
+                <p:inputText    style="width: 400px; "  id="proy_Nom" value="#{bean_proyect.proyec_nom}"/>
+            <br></br>
+            <br></br>
+                <p:outputLabel  value="DESCRIPCIÓN DEL PROYECTO: " />  
+                <p:inputText    style="width: 500px; "  id="proy_des" value="#{bean_proyect.proyect_desc}"/>
+            <br></br>
+            <br></br>
+                <p:outputLabel  value=" ABREVIATURA DEL PROYECTO: " />  
+                <p:inputText    style="width: 70px; "  id="proy_abre_id" value="#{bean_proyect.proyect_id_des}"/>
+           
+            <br></br>
+            <br></br>
+            <p:outputLabel for="fech_ini" value="FECHA INICIO:" />
+            <p:calendar id="fech_ini" value="#{bean_proyect.proyec_Fech_ini}" showOn="button" />
+            <br></br>
+            <br></br>
+             <p:outputLabel for="fech_fin" value="FECHA FINAL" />
+            <p:calendar id="fech_fin" value="#{bean_proyect.proyec_fech_fin}" showOn="button" />
+            <br></br>
+            <br></br>
+            <p:selectBooleanCheckbox  id="proy_chek" itemLabel="ESTADO" value="#{bean_proyect.proyec_estado}" >
+                <p:ajax update="proy_tabla" listener="#{bean_proyect.cheketbox()}" />  
+              </p:selectBooleanCheckbox>
+            
+            <br></br>
+                 <br></br>
+                 <p:commandButton  id="proy_guar1" update="proy_Nom,proy_des,proy_abre_id,fech_ini,fech_fin,proy_chek,proy_tabla" value="Guardar"  action="#{bean_proyect.guardar()}" >
+                          </p:commandButton>  
+                 
+                 <p:commandButton  id="proy_bora1" update="proy_Nom,proy_des,proy_abre_id,fech_ini,fech_fin,proy_chek,proy_tabla" value="Borrar"  action="#{bean_proyect.borrar()}" >
+                          </p:commandButton>  
+       
+                <p:commandButton id="proy_cancel" update="proy_Nom,proy_des,proy_abre_id,fech_ini,fech_fin,proy_chek,proy_tabla" value="Cancelar"  action="#{bean_proyect.guardar()}" >
+                          </p:commandButton>
+            </p:panel>
+            
+            <p:dataTable   id="proy_tabla" binding="#{bean_proyect.tabla}"  var="proyec" value="#{bean_proyect.obj_proyectos.list_proyect}"   paginator="true" rows="10"  style="width:80%" >                     
+                       
+                 <p:column headerText="selec"    style="width:5%;" >
+                     <h:commandLink action="#{bean_proyect.selec()}">
+                ... 
+                </h:commandLink>
+               
+                 </p:column>
+                
+                <p:column headerText="PROYECTO NOMBRE" filterBy="#{proyec.proyec_nom}"  style="vertical-align: top; font-size:11px"  width="40" >
+                    <h:outputText value="#{proyec.proyec_nom}" />                
+                        </p:column> 
+                
+                <p:column headerText="DESCRIPCIÓN DEL PROYECTO" filterBy="#{proyec.proyect_desc}"  style="vertical-align: top; font-size:11px" width="10" >
+                            <b><h:outputText value="#{proyec.proyect_desc}" /> </b>                          
+                        </p:column>
+                   
+                <p:column headerText="ABREVIATURA DEL PROYECTO" filterBy="#{proyec.proyect_id_des}" style="vertical-align: top; font-size:11px"  width="10" >
+                            <h:outputText value="#{proyec.proyect_id_des}" />                
+                        </p:column>
+                             
+                                         
+                        <p:column headerText="ESTADO" style="vertical-align: top; font-size:11px"  width="5" >
+                            <h:outputText value="#{proyec.proyec_estado}" />                
+                        </p:column>  
+
+                    </p:dataTable> 
+            
+            
+        </h:form>
+    </body>
+</html>

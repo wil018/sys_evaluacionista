@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"> 
+     <h:head>
+          <h:graphicImage  width="150" height="100"  style="float:right;" library="imagenes" name="2.png"  />
+          <br></br>
+          <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+      
+    </h:head>
+    <body>
+      
+     <h:form id="registro"  style="width:100%; font-size:12px"  > 
+
+         <p:panel  id="basic" header="REGISTRO DE ACTIVIDADES POR COMISIONES, DIRECCIÓN, JEFATURA"  style="margin-bottom:10px; width:80%">
+             
+             
+                <p:outputLabel  value="USUARIO: " />  
+              <p:inputText   value="#{auto_evaluacion_config.cedula}" disabled="#{auto_evaluacion_config.estado_usuario_clave}" style="width: 90px; "  id="usuario"/>
+            
+             <p:outputLabel for="clave" value="CONTRASEÑA: " />
+             <p:password id="clave" value="#{auto_evaluacion_config.clave}"  disabled="#{auto_evaluacion_config.estado_usuario_clave}"/> 
+              
+            
+            <p:commandButton   action="#{auto_evaluacion_config.verifica_calve()}"   update= "usuario,clave,doc__1,doc__2,doc__3,doc__4"  id="encon" value="Verificar" disabled="#{auto_evaluacion_config.estado_usuario_clave}" >                   
+            </p:commandButton> 
+             
+             <br></br>
+             <br></br>
+ 
+             <p:outputLabel  value="PERIODO: " />  
+             <p:selectOneMenu id="doc__1" value="#{auto_evaluacion_config.peri_cod}"  effect="fold" filter="true" disabled="#{auto_evaluacion_config.estodo_periodo}"  >
+          <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" /> 
+          <f:selectItems value="#{auto_evaluacion_config.obj_perio_eval.list_periodo }" var="doc_coe" itemLabel="#{doc_coe.perio_nom}" itemValue="#{doc_coe.perio_cod}"/>                      
+          <p:ajax update="actividades" event="change" listener="#{auto_evaluacion_config.valor()}"/>
+             </p:selectOneMenu> 
+      <br></br>
+        <br></br>
+             <p:outputLabel  value="DOCENTES : " />  
+             <p:selectOneMenu id="doc__2" value="#{auto_evaluacion_config.profe_cod}" disabled="#{auto_evaluacion_config.estado_docentes}" effect="fold" filter="true"  >
+                <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />
+                <f:selectItems value="#{auto_evaluacion_config.obj_profe.listado_eval_profe }" var="doc_coe" itemLabel="#{doc_coe.per_primerapellido} #{doc_coe.per_segundoapellido}  #{doc_coe.per_primernombre} #{doc_coe.per_segundonombre}" itemValue="#{doc_coe.profe_codigo}"/>                      
+                <p:ajax update="actividades" event="change" listener="#{auto_evaluacion_config.cargar_listado_por_docentes()}"/>   
+             </p:selectOneMenu>
+<br></br>
+<br></br>
+     <p:outputLabel  value="DIRECCIÓN O GESTIÓN: " />  
+     <p:selectOneMenu id="doc__3" value="#{auto_evaluacion_config.dir_ges_cod}"  disabled="#{auto_evaluacion_config.estado_direc_gestion}" effect="fold" filter="true"  >
+                <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />+
+                <f:selectItems value="#{auto_evaluacion_config.obj_direc_gesti.list_direc_gest}" var="doc_co1" itemLabel="#{doc_co1.unidad_orga_nom}" itemValue="#{doc_co1.unidad_orga_cod}"/>                      
+                </p:selectOneMenu>  
+<br></br>
+<br></br>  
+    <p:outputLabel  value="GRUPO O PROYECTO: " />  
+    <p:selectOneMenu id="doc__4" value="#{auto_evaluacion_config.proyec_cod}"  disabled="#{auto_evaluacion_config.estado_grup_preyect}" effect="fold" filter="true"  >
+                <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="0" />+
+                <f:selectItems value="#{auto_evaluacion_config.obj_proyectos.list_proyect}" var="doc_co1" itemLabel="#{doc_co1.proyec_nom}" itemValue="#{doc_co1.proyec_cod}"/>      
+            </p:selectOneMenu>
+    
+    <br></br>
+    <br></br> 
+    
+    HORAS PARA LA ACTIVIDAD:  <p:inputText id="num_hoar" value="#{auto_evaluacion_config.activ_horas}" />  
+     <br></br>
+    <br></br>
+    <p:selectBooleanCheckbox value="#{auto_evaluacion_config.estado_todos}" itemLabel="MOSTRAR TODOS">
+        <p:ajax update="actividades" listener="#{auto_evaluacion_config.mostrar_todos_chek()}" />
+        </p:selectBooleanCheckbox>
+                 <br></br>
+                 
+              <center>  
+                   <p:commandButton  id="po" update="actividades" value="Guardar"  action="#{auto_evaluacion_config.guardar()}" >
+                   </p:commandButton>  
+                  
+               
+                  <p:commandButton  id="actuali_acti" update="actividades,num_hoar,doc__1,doc__2,doc__3,doc__4" value="Actualizar"  action="#{auto_evaluacion_config.actualizar()}" >
+                   </p:commandButton> 
+                  
+                     <p:commandButton  id="borrar_acti" update="actividades" value="Borar"  action="#{auto_evaluacion_config.borrar()}" >
+                   </p:commandButton>  
+                  
+                  
+                  <p:commandButton  id="cancerlar_acti" update="actividades,num_hoar,doc__1,doc__2,doc__3,doc__4" value="Cancelar"  action="#{auto_evaluacion_config.campos_en_banlco()}" >
+                   </p:commandButton>  
+     
+                   </center>
+                    </p:panel>
+                 <br></br>
+               
+                 <p:dataTable binding="#{auto_evaluacion_config.tabla}"  id="actividades"  var="obj_desig_acti"    value="#{auto_evaluacion_config.obj_designa_acti.list_desig_acti}"   style="width:80%; font-size:10px"  >  
+               
+                     <p:column headerText="BORRAR"   width="15" >
+                         <h:commandLink action="#{auto_evaluacion_config.seleccionar_borrar()}">
+                ... 
+                </h:commandLink>
+                </p:column> 
+                     
+                     <p:column headerText="CEDULA"   width="23" >
+                         <h:outputText value="#{obj_desig_acti.profe_cedula}" />                          
+                    </p:column>                   
+                    <p:column headerText="PROFESOR"    width="100" filterBy="#{obj_desig_acti.profe_nombre}"  >
+                        <h:outputText value="#{obj_desig_acti.profe_nombre}" />                        
+                    </p:column>
+                     <p:column headerText="DIRECCIÓN O GESTIÓN"    width="150" filterBy ="#{obj_desig_acti.direc_gestio_nom}" >
+                        <h:outputText value="#{obj_desig_acti.direc_gestio_nom}"/>                        
+                    </p:column>
+                    <p:column headerText="TIPO DE ACTIVIDAD"  filterBy="#{obj_desig_acti.proyec_nom}" width="100" >
+                        <h:outputText value="#{obj_desig_acti.proyec_nom}" />                          
+                    </p:column>
+                    <p:column headerText="HORAS"  width="20" >
+                        <h:outputText value="#{obj_desig_acti.activ_horas}" />                          
+                    </p:column>  
+                     
+                      <p:columnGroup type="footer">
+            <p:row>
+                <p:column colspan="5" style="text-align:right" footerText="Total Horas:" />
+                <p:column footerText="#{auto_evaluacion_config.total_horas}" />
+ 
+              
+            </p:row>
+        </p:columnGroup>
+                     
+                     
+            </p:dataTable>  
+                 
+                <h3>Exportar a Ecxel:</h3>
+    <h:commandLink>
+        <p:graphicImage  width="40" height="30"   library="imagenes" name="2.png"   />
+        <p:dataExporter type="xls" target="actividades" fileName="Actividades" pageOnly="true"/>
+    </h:commandLink>
+
+      
+       </h:form>   
+            
+            
+              
+        
+        
+        
+        
+    </body>
+</html>

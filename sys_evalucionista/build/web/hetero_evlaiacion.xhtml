@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+     <link href="estilos/estilo_eval.css" type="text/css" rel="stylesheet" />
+   
+     <script language="JavaScript" type="text/javascript">
+     
+    var bPreguntar = true;
+     
+     window.onunload = window.onbeforeunload = function(){
+        return "Ud esta abandonando este sitio, su sesion se finalizara";
+    };
+</script>
+     
+     <h:head>
+         <title>HETERO EVALUACION</title>
+       
+           <a href="/sys_evaluacion_ista">PAGINA PRINCIPAL</a>    
+    </h:head>
+     <h:graphicImage  width="150" height="100"  style="float:right;" library="imagenes" name="2.png"  />
+    
+     
+    <h:body >
+         <a name="arriba"></a>
+         
+        <h:form  style="width:100%; font-size:12px"  >
+           
+            <center> <h1>Evaluacion  Docente</h1></center>
+            <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+            <br></br>
+           
+            
+             <!-- Seccion de busqueda del Estudiante -->
+             <center>
+                
+               <p:outputLabel  value="Ingrese su cedula: " />  
+               <p:inputText id="cedula" value="#{bean_evaluacion.cedula}" ></p:inputText>&nbsp;
+               <p:commandButton id="buscar" value="Buscar" disabled="#{bean_evaluacion.estado_buscar}" update="materias,bot_empezar"  action="#{bean_evaluacion.argar_materias()}"></p:commandButton>
+                <br></br>
+                 <br></br>
+                <p:dataTable   id="materias"  var="obj_est" value="#{bean_evaluacion.obj_eval_est.listado_eval_estu}"  sortBy="#{obj_est.per_identificacion}"  style="width:60%; font-size:10px"  >
+                <p:column headerText="Estudiante Nombres y Apellidos"  groupRow="true" width="140" >
+                <center> <b><h:outputText value="#{obj_est.nom_ape_estu}" /> </b> </center>                          
+                </p:column>
+                <p:column headerText="Jornada"   width="60" >
+                <center> <b><h:outputText value="#{obj_est.jor_descripcion}" /> </b> </center>                          
+                </p:column>
+                <p:column headerText="Ciclo"   width="30" >
+                <center> <b><h:outputText value="#{obj_est.mat_ciclo}" /> </b> </center>                          
+                </p:column>
+                <p:column headerText="Materia"   width="200" >
+                <b><h:outputText value="#{obj_est.mat_nombre}" /> </b>                         
+                </p:column>
+                <p:column headerText="Paralelo"   width="30" >
+                <center> <b><h:outputText value="#{obj_est.mat_peri_matp_paralelo}" /> </b> </center>                          
+                </p:column>
+                <p:column headerText="Docente"   width="200" >
+                <b><h:outputText value="#{obj_est.nom_ape_profesor}" /> </b>                          
+                </p:column>
+                    <!-- <p:column headerText="Docente Codigo"   width="200" >
+                         <b><h:outputText value="#{obj_est.matp_profesor}" /> </b>                          
+                    </p:column> -->
+            </p:dataTable>     
+            </center> 
+             
+             <p:commandButton id="bot_empezar" disabled="#{bean_evaluacion.estado_empieza}"  value="Empezar la evaluación"  update="msgs,buscar,jorge,bot_empezar,fabian" action="#{ bean_evaluacion.displayLocation()}" icon="pi pi-check" />
+              
+              <!-- fin de Seccion de busqueda del Estudiante -->
+            <br></br>
+         
+          <br></br>
+          <center>
+       
+         <p:dataTable   id="jorge"  var="car" value="#{bean_evaluacion.obj_preguta_compo.list_pregunta}"    style="width:90%" sortBy="#{car.ambito_desc}" >       
+             <p:column headerText="FUNCIÓN" style="vertical-align: top; font-size:18px" groupRow="true" width="100" >
+             <center> <b><h:outputText value="#{car.compo_des}" /> </b> </center>                          
+             </p:column>
+             <p:column headerText="Ambito"  groupRow="true" width="100" >
+             <center> <b><h:outputText value="#{car.ambito_desc}" /> </b> </center>                          
+             </p:column>
+             <p:column id="fo" headerText="Pregunta" style="font-size:16px"  >
+             <h:outputText value="#{car.pregunta_des}"  /> 
+             </p:column>
+             <p:column headerText="Calificacion"  width="390" >  
+             <h:panelGrid  columns="1"  style="margin-bottom:1px" cellpadding="1">
+             <p:selectOneRadio id="city2" value="#{car.nota}" layout="responsive" columns="3" style="font-size:10px">
+             <f:selectItems value="#{bean_evaluacion.obj_valoracion.lista_valoracion}" var="obj" itemLabel="#{obj.valor_desc}" itemValue="#{obj.valor}"/>
+             </p:selectOneRadio>
+             </h:panelGrid>
+             </p:column>
+        </p:dataTable>
+              <p> <b> Observaciones: </b>  
+                  <p:inputTextarea id="tex_obs" rows="4" value="#{bean_evaluacion.eval_obser}" style="width:75%; font-size:10px">    </p:inputTextarea></p>
+               <br></br>
+               <p:commandButton disabled="#{bean_evaluacion.estado_gurda_sigue}" id="fabian" value="Guardar y Siguente " update="msgs,jorge,tex_obs,fabian" action="#{bean_evaluacion.siguente_docente()}" >
+         </p:commandButton>
+        </center>
+        <!-- Fin Seccion de Preguntas y respuesta de evaluacion -->
+        
+       
+        </h:form>
+         <p align="right"   >
+           <a href="#arriba" style= "font-size:20px"> Arriba</a>  
+         </p> 
+    </h:body>
+</html>

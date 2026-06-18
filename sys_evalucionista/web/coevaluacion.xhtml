@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"> 
+    
+      
+ 
+    <h:head>
+        <h:graphicImage  width="150" height="100"  style="float:right;" library="imagenes" name="2.png"  />
+        <a href="/sys_evaluacion_ista">PAGINA PRINCIPAL</a>      
+        <center> <h1>COEVALUACIÓN ENTRE PARES</h1></center>
+      
+             <br></br>
+               <p:outputLabel    style="width: 200px; "  id="pro_fenom1" value="#{bean_coevaluacion.profe_nom_visible}"/>   
+           <br></br>
+          
+    </h:head>
+          <body>
+  <div class="container weell2" id="contenedor2"> 
+       
+      <h:form id="registro"  style="width:100%; font-size:12px"  > 
+      
+          <div id="contenedor"> 
+              <center>
+                  
+                 <p:outputLabel  value="USUARIO: " />  
+                 <p:inputText    style="width: 90px; "  id="Cedula" value="#{bean_coevaluacion.cedula}"/>
+                 &nbsp;
+             <p:outputLabel for="date" value="FECHA: " />
+             <p:inputMask id="date" value="#{bean_coevaluacion.fecha_naci}" mask="99/99/9999"/> 
+             <br></br>
+            <br></br>
+            <p:commandButton   action="#{bean_coevaluacion.buscar_cedula_fecha()}" disabled="#{bean_coevaluacion.estado_buscar}"   update="proy_tabla_val, compnetes,encon_cedula,pro_fenom1"  id="encon_cedula" value="Buscar Docente" >
+                   
+            </p:commandButton>       
+    <br></br>
+   
+           <br></br>
+
+           <p:dataTable   id="proy_tabla_val"    var="dato_eval" value="#{bean_coevaluacion.obj_coeva_evuado.lis_coeval_evaluado}"     style="width:80%" >                  
+
+                <p:column headerText="Evalauado"   style="vertical-align: top; font-size:12px"  width="30" >
+                    <h:outputText value="#{dato_eval.profe_nom_ape_evaluado}" />                
+                        </p:column> 
+               
+               <p:column headerText="Unidad"   style="vertical-align: top; font-size:12px"  width="30" >
+                   <h:outputText value="#{dato_eval.unidad_orga_nom}" />                
+                        </p:column> 
+               <p:column headerText="Descripción de evaluación"   style="vertical-align: top; font-size:12px"  width="70" >
+                   <h:outputText value="#{dato_eval.acti_pregunta}" />                
+                        </p:column> 
+
+               <p:column headerText="Actividad" groupRow="true"  style="vertical-align: top; font-size:12px"  width="70" >
+                   <h:outputText value="#{dato_eval.proyect_nom}" />                
+                        </p:column> 
+
+                </p:dataTable>
+           <br></br>
+               <br></br>
+              <p:outputLabel for="compnetes" value="Seleccione para Evaluar: " />  
+              <p:selectOneMenu id="compnetes"   value="#{bean_coevaluacion.index}" effect="fold" filter="true"  >
+              <f:selectItem  itemLabel="Seleccionar una Opcion" itemValue="74" />
+              <f:selectItems   value="#{bean_coevaluacion.obj_coeva_evuado.lis_coeval_evaluado }" itemDisabled="#{compo.estado}" var="compo" itemLabel="#{compo.profe_nom_ape_evaluado} #{compo.proyect_nom} #{compo.secuencia} " itemValue="#{compo.secuencia}"/>
+              <p:ajax   update="t_notas_auto_e,buscar" event="change"   listener="#{bean_coevaluacion.cargar_2}"/>
+            <!--oncomplete="PF('wdialogo').show()"-->
+              </p:selectOneMenu> 
+
+           <br></br> 
+             </center>     
+          </div>
+           
+            
+            <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+
+                 <br></br>
+                 <center>
+                     
+             <p:dataTable   id="t_notas_auto_e"  var="car" value="#{bean_coevaluacion.obj_preguta_compo.list_pregunta}"    style="width:90%" sortBy="#{car.ambito_desc}" >       
+             <p:column headerText="FUNCIÓN" style="vertical-align: top; font-size:18px" groupRow="true" width="100" >
+                 <center> <b><h:outputText value="#{car.compo_des}" /> </b> </center>                          
+             </p:column>
+             <p:column headerText="Ambito"  groupRow="true" width="100" >
+                 <center> <b><h:outputText value="#{car.ambito_desc}" /> </b> </center>                          
+             </p:column>
+             <p:column id="fo" headerText="Pregunta" style="font-size:16px"  >
+                 <h:outputText value="#{car.pregunta_des}"  /> 
+             </p:column>
+             <p:column headerText="Calificacion"  width="390" >  
+             <h:panelGrid  columns="1"  style="margin-bottom:1px" cellpadding="1">
+                 <p:selectOneRadio id="city2" value="#{car.nota}" layout="responsive" columns="3" style="font-size:10px">
+                     <f:selectItems value="#{bean_coevaluacion.obj_valoracion.lista_valoracion}" var="obj" itemLabel="#{obj.valor_desc}" itemValue="#{obj.valor}"/>
+             </p:selectOneRadio>
+             </h:panelGrid>
+             </p:column>
+        </p:dataTable>
+  
+        </center>            
+
+       <center>  
+           <p:commandButton action="#{bean_coevaluacion.event_gurdar()}" update="t_notas_auto_e,compnetes, buscar" id="buscar" disabled="#{bean_coevaluacion.estado_guardar}"  value="Guardar y Siguiente" ></p:commandButton>       
+      </center>
+    
+      
+      </h:form>   
+        
+  </div>
+    </body>
+</html>

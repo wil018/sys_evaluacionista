@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+    <h:head>
+        <title>Estudiantes que no realizaron la evaluacion </title>
+      
+        
+    </h:head>
+      <h:graphicImage  width="150" height="100"  style="float:right;" library="imagenes" name="2.png"  />
+    
+    <h:body >
+         <a name="arriba"></a>
+        <h:form  style="width:100%; font-size:12px" >
+          
+          
+            <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+            <br></br>
+            <br></br>
+
+             <center>
+                <h1>ESTUDIANTES QUE NO HAN REALIZADO LA HETEROEVALUACIÓN </h1>
+             
+            <!-- Seccion de Docente -->
+            
+                <br></br>
+            
+              <p:outputLabel  value="USUARIO: " />  
+              <p:inputText   disabled="#{bean_lista_estu_no_eval.estado_usuario_clave}" style="width: 90px; "  id="usuario" value="#{bean_lista_estu_no_eval.cedula}"/>
+                 &nbsp;
+             <p:outputLabel for="clave" value="CONTRASEÑA: " />
+             <p:password id="clave" value="#{bean_lista_estu_no_eval.clave}"  disabled="#{bean_lista_estu_no_eval.estado_usuario_clave}"/> 
+                 &nbsp;
+           
+            <p:commandButton   action="#{bean_lista_estu_no_eval.verifica_calve()}"   update="console,usuario,clave,encon"  id="encon" value="Verificar" disabled="#{bean_lista_estu_no_eval.estado_usuario_clave}" >                   
+            </p:commandButton>   
+            
+            
+             <br></br>
+              <br></br>
+              
+                <p:outputLabel for="console" value="Carreras :" />  
+                <p:selectOneMenu id="console" value="#{bean_lista_estu_no_eval.cod_carrera}"   disabled="#{bean_lista_estu_no_eval.lis_carreras}" effect="fold" filter="true"  >
+                    <f:selectItem   itemLabel="Seleccionar una Opcion" itemValue="" />
+                <f:selectItems value="#{bean_lista_estu_no_eval.lista_carrera }" var="com" itemLabel="#{com.car_descripcion}" itemValue="#{com.cod_Carrear}"/>
+                <p:ajax update="est_eval" event="change" listener="#{bean_lista_estu_no_eval.listar_por_carrera()}"/>
+                </p:selectOneMenu> 
+              <br></br>
+           
+                <br></br>
+                <p:dataTable   id="est_eval"  var="obj_est" value="#{bean_lista_estu_no_eval.lista_estudiente_totla}" sortBy="#{obj_est.jor_descripcion}"  style="width:80%; font-size:10px"  >  
+                   
+                    <p:column headerText="Jornadas"  groupRow="true"  width="60" >
+                        <h:outputText value="#{obj_est.jor_descripcion}" />                        
+                    </p:column>
+                    <p:column headerText="Ciclo"  groupRow="true"    width="50"  >
+                        <h:outputText value="#{obj_est.mat_ciclo} #{obj_est.matp_paralelo}" />                        
+                    </p:column>
+                    <p:column headerText="Cedula del Estudiante"  groupRow="true"  width="50" >
+                        <h:outputText value="#{obj_est.cedula}" />                          
+                    </p:column>
+                    <p:column headerText="Estudiante Nombres y Apellidos"  groupRow="true"  width="300" >
+                        <h:outputText value="#{obj_est.apes_Noms}" />                          
+                    </p:column>  
+                    
+                     <p:column headerText="Correo"  groupRow="true"  width="200" >
+                         <h:outputText value="#{obj_est.per_correo}" />   
+                    </p:column>        
+                    <p:column headerText="Celular"  groupRow="true" width="50" >
+                        <h:outputText value="#{obj_est.per_celular}" />   
+                    </p:column>
+                    
+            </p:dataTable>  
+                
+                 <br></br>
+                <h:commandLink>
+                <p:commandButton title="Descargar en Excel" value="Descargar en Excel" />
+                <p:dataExporter type="xls" target="est_eval" fileName="lista_de_alumnos" />
+                </h:commandLink>
+            </center> 
+
+        </h:form>
+         <p align="right"   >
+           <a href="#arriba" style= "font-size:20px"> Arriba</a>  
+         </p> 
+    </h:body>
+</html>

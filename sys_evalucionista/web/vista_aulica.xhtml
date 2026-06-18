@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+    <h:head>
+        <title>DATOS EVALAUCION ISTA</title>
+         <a href="/sys_evaluacion_ista">PAGINA PRINCIPAL</a>    
+        
+    </h:head>
+      <h:graphicImage  width="150" height="100"  style="float:right;" library="imagenes" name="2.png"  />
+    
+    <h:body >
+         <a name="arriba"></a>
+        <h:form  style="width:100%; font-size:12px" >
+          
+          
+            <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+            <br></br>
+            <br></br>
+             <center>
+                <h1>FUNCIÓN DE DOCENCIA </h1>
+                 <h1>FICHA DE OBSERVACION - VISITA AULICA </h1>
+            <!-- Seccion de Docente -->
+              <br></br>
+                <br></br>
+            <p:outputLabel  value="Carrera de Elvaluado: " />  
+            <p:selectOneMenu id="periodo" value="#{bean_visita_aulica.cod_periodo_car}"  disabled="#{bean_visita_aulica.carreras_estado}" effect="fold" filter="true"  >
+            <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />
+            <f:selectItems value="#{bean_visita_aulica.obj_carrera.lis_peri_mate}" var="com" itemLabel="#{com.nom_carrera} - #{com.fech_ini} / #{com.fecha_fin} " itemValue="#{com.cod_periodo}"/>            
+            <p:ajax update="profe_evluador,profe_evaluado" listener="#{bean_visita_aulica.carreras()}" event="change"/>
+            </p:selectOneMenu>    
+             <br></br>
+             <br></br>
+              
+                <p:outputLabel for="profe_evluador" value="Evaluador :" />  
+                <p:selectOneMenu id="profe_evluador" value="#{bean_visita_aulica.cedula_evaluador}"  effect="fold" filter="true"  >
+                <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="0" />
+                <f:selectItems value="#{bean_visita_aulica.obj_pefe_carrera.lis_peri_mate }" var="com" itemLabel="#{com.per_primerapellido} #{com.per_segundoapellido} #{com.per_primernombre} #{com.per_segundonombre}" itemValue="#{com.profe_codigo}"/>
+                <p:ajax  event="change" listener="#{bean_visita_aulica.pasar()}"/>
+                </p:selectOneMenu> 
+                
+            <br></br>
+            <br></br>
+                
+                
+                    <p:outputLabel for="profe_evaluado" value="Docente Evaluado :" />  
+                <p:selectOneMenu id="profe_evaluado" value="#{bean_visita_aulica.cedula_evaluado}"  effect="fold" filter="true"  >
+                <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="0" />
+                <f:selectItems value="#{bean_visita_aulica.obj_pefe_carrera.lis_peri_mate }" var="com" itemLabel="#{com.per_primerapellido} #{com.per_segundoapellido} #{com.per_primernombre} #{com.per_segundonombre}" itemValue="#{com.profe_codigo}"/>
+                <p:ajax  update="jorge,fabian" event="change" listener="#{bean_visita_aulica.seleccion_profesor()}"/>
+                </p:selectOneMenu> 
+                
+                
+                      
+            <br></br>
+            <br></br>
+            <p:dataTable   id="jorge"  var="car" value="#{bean_visita_aulica.obj_preguta_compo.list_pregunta}"    style="width:90%" sortBy="#{car.ambito_desc}" >       
+             <p:column headerText="FUNCIÓN" style="vertical-align: top; font-size:18px" groupRow="true" width="100" >
+             <center> <b><h:outputText value="#{car.compo_des}" /> </b> </center>                          
+             </p:column>
+             <p:column headerText="Ambito"  groupRow="true" width="100" >
+             <center> <b><h:outputText value="#{car.ambito_desc}" /> </b> </center>                          
+             </p:column>
+             <p:column id="fo" headerText="Pregunta" style="font-size:16px"  >
+             <h:outputText value="#{car.pregunta_des}"  /> 
+             </p:column>
+             <p:column headerText="Calificacion"  width="340" >  
+             <h:panelGrid  columns="1"  style="margin-bottom:1px" cellpadding="1">
+           <p:selectOneRadio id="city2" value="#{car.nota}" layout="responsive" columns="3" style="font-size:11px">
+               <f:selectItems value="#{bean_visita_aulica.obj_valoracion.lista_valoracion}" var="obj" itemLabel="#{obj.valor_desc}" itemValue="#{obj.valor}"/>
+             </p:selectOneRadio>
+                 
+             </h:panelGrid>
+                  </p:column>
+            </p:dataTable>
+                            
+             <br></br>
+             <p:commandButton disabled="#{bean_visita_aulica.estado_gurda_sigue}" id="fabian" value="Guardar y Siguente " update="jorge,fabian,profe_evluador,profe_evaluado" action="#{bean_visita_aulica.siguente_docente()}" >
+            </p:commandButton>
+             
+                  
+            </center> 
+
+        </h:form>
+         <p align="right"   >
+           <a href="#arriba" style= "font-size:20px"> Arriba</a>  
+         </p> 
+    </h:body>
+</html>

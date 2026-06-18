@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core">
+    <h:head>
+        <title>EVALAUCION DOCENTE </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </h:head>
+    <h:body>
+         <a name="arriba"></a>
+        <h:form  style="width:100%; font-size:12px"  >
+           
+          
+            <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+            <br></br>
+            <br></br>
+            
+             <!-- Seccion de busqueda del Estudiante -->
+             <center>
+                
+                <p:outputLabel  value="Ingres su cedual: " />  
+              <p:inputText id="cedula" value="#{bean_evaluacion.cedula}" ></p:inputText>&nbsp;
+              <p:commandButton id="buscar" value="Buscar" update="materias"  action="#{bean_evaluacion.argar_materias()}"></p:commandButton>
+                <br></br>
+                <p:dataTable   id="materias"  var="obj_est" value="#{bean_evaluacion.obj_eval_est.listado_eval_estu}"  sortBy="#{obj_est.per_identificacion}"  style="width:60%; font-size:10px"  >
+                    <p:column headerText="Estudiante Nombres y Apellidos"  groupRow="true" width="140" >
+                        <center> <b><h:outputText value="#{obj_est.nom_ape_estu}" /> </b> </center>                          
+                    </p:column>
+                    <p:column headerText="Jornadas"   width="60" >
+                        <center> <b><h:outputText value="#{obj_est.jor_descripcion}" /> </b> </center>                          
+                    </p:column>
+                    <p:column headerText="Clico"   width="30" >
+                      <center> <b><h:outputText value="#{obj_est.mat_ciclo}" /> </b> </center>                          
+                    </p:column>
+                    <p:column headerText="Materia"   width="200" >
+                       <b><h:outputText value="#{obj_est.mat_nombre}" /> </b>                         
+                    </p:column>
+                    <p:column headerText="Paralelo"   width="30" >
+                      <center> <b><h:outputText value="#{obj_est.mat_peri_matp_paralelo}" /> </b> </center>                          
+                    </p:column>
+                    <p:column headerText="Docente"   width="200" >
+                      <b><h:outputText value="#{obj_est.nom_ape_profesor}" /> </b>                          
+                    </p:column>
+                    <!-- <p:column headerText="Docente Codigo"   width="200" >
+                         <b><h:outputText value="#{obj_est.matp_profesor}" /> </b>                          
+                    </p:column> -->
+            </p:dataTable>     
+            </center> 
+             
+             <p:commandButton value="Empezar la evaluación" update="msgs,jorge" action="#{ bean_evaluacion.displayLocation()}" icon="pi pi-check" />
+              
+              <!-- fin de Seccion de busqueda del Estudiante -->
+            <br></br>
+           <!-- Seccion de Preguntas y respuesta de evaluacion
+              <br></br>
+              
+                <p:outputLabel for="console" value="Componentes de Evalaucion: " />  
+                <p:selectOneMenu id="console" value="#{bean_evaluacion.selcted}"  effect="fold">
+                <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />
+                <f:selectItems value="#{bean_compo.obj_componette.listado_compo}" var="com" itemLabel="#{com.compo_des}" itemValue="#{com.compo_cod}"/>
+                <p:ajax update="jorge" event="change" listener="#{bean_evaluacion.seleccion()}"/>
+                </p:selectOneMenu> -->
+          <br></br>
+          <center>
+         <p:outputLabel   for="@next" value=" EVALAUCION " style=" font-size:20px" />
+         <p:dataTable   id="jorge"  var="car" value="#{bean_evaluacion.obj_preguta_compo.list_pregunta}"    style="width:90%" sortBy="#{car.ambito_desc}" >
+                    <p:column headerText="Ambito"  groupRow="true" width="140" >
+                          <center> <b><h:outputText value="#{car.ambito_desc}" /> </b> </center>                          
+                    </p:column>
+                    <p:column id="fo" headerText="Pregunta" style="font-size:16px"  >
+                        <h:outputText value="#{car.pregunta_des}"  /> 
+                    </p:column >
+                  
+                <p:column headerText="Calificacion"  width="420" >  
+                    <h:panelGrid  columns="2"  style="margin-bottom:5px" cellpadding="5">
+                        <p:selectOneRadio id="city2" value="#{car.nota}" layout="responsive" columns="3" style="font-size:10px">
+                    <f:selectItems value="#{bean_evaluacion.obj_valoracion.lista_valoracion}" var="obj" itemLabel="#{obj.valor_desc}" itemValue="#{obj.valor}"/>
+                    </p:selectOneRadio>
+                        </h:panelGrid>
+                </p:column>
+        </p:dataTable>
+         <p:commandButton id="fabian" value="Guardar y Siguente " update="msgs,jorge" action="#{bean_evaluacion.siguente_docente()}" >
+         </p:commandButton>
+        </center>
+        <!-- Fin Seccion de Preguntas y respuesta de evaluacion -->
+        
+       
+        </h:form>
+         <p align="right"   >
+           <a href="#arriba" style= "font-size:20px"> Arriba</a>  
+         </p> 
+    </h:body>
+</html>

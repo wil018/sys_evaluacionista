@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"> 
+      
+ 
+    <h:head>
+      
+        <title>MANTENIMIENTOS DE DIRECCIÓN JEFATURA COORDINACIONES</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+         <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+    </h:head>
+    <body>
+        <h:form  style="width:100%; font-size:12px"  >
+            <p:panel  id="basic" header="REGISTRO DE UNIDADES ORGANIZACIONALES"  style="margin-bottom:20px; width:80%">
+ <br></br>
+            
+         <p:outputLabel  value="NIVEL: " />  
+         <p:selectOneMenu id="dir_ges_nivel" value="#{bean_unidad_orga.unidad_orga_nivel}"  effect="fold" filter="true"  >
+            <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="0" />
+              <f:selectItem itemLabel="PRIMER NIVEL" itemValue="1" />
+              <f:selectItem itemLabel="SEGUNDO NIVEL" itemValue="2" />
+              <f:selectItem itemLabel="TERCER NIVEL" itemValue="3" />
+              <f:selectItem itemLabel="CUARTO NIVEL" itemValue="4" />
+              <f:selectItem itemLabel="QUINTO NIVEL" itemValue="5" />
+              <p:ajax   rendered="dir_ges_nivel_cod"  update="basic" event="change"   listener="#{bean_unidad_orga.cargar_lista_nivel()}"/>
+              </p:selectOneMenu>  
+            <br></br>
+            <br></br>
+            <h:outputText value="#{bean_unidad_orga.salto_linea}" />
+            <p:outputLabel  value="NIVEL SUPERIOR: " rendered="#{bean_unidad_orga.visible_nom_nivela}" />  
+            <p:selectOneMenu id="dir_ges_nivel_cod" rendered="#{bean_unidad_orga.visible_nom_nivela}" value="#{bean_unidad_orga.unidad_orga_ref_nivel}"  effect="fold" filter="true"  >
+            <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="0" />
+            <f:selectItems value="#{bean_unidad_orga.obj_unidad_orga.list_nivel_unidad_orga}" var="doc_nivel" itemLabel="#{doc_nivel.unidad_orga_nom}" itemValue="#{doc_nivel.unidad_orga_cod}"/>                      
+            </p:selectOneMenu>  
+            <br></br>
+              <br></br>
+             
+             
+                <p:outputLabel  value="NOMBRE DE LA UNIDAD: " />  
+                <p:inputText    style="width: 500px; "  id="Nom_uni" value="#{bean_unidad_orga.unidad_orga_nom}"/>
+            <br></br>
+            <br></br>
+            <p:outputLabel  value="DESCRIPCIÓN DE LA UNIDAD: " />  
+            <p:inputText  style="width: 528px;" id="Nom_des" value="#{bean_unidad_orga.unidad_orga_desc}"/>
+           <br></br>
+           <br></br>
+            <p:outputLabel  value="TIPO DE ACTIVIDAD: " />  
+            <p:selectOneMenu id="dir_ges_" value="#{bean_unidad_orga.tipo_compo_cod}"  effect="fold" filter="true"  >
+            <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="0" />
+            <f:selectItems value="#{bean_unidad_orga.obj_tipo_compo.list_tip_compo}" var="doc_co1" itemLabel="#{doc_co1.tipo_compo_des}" itemValue="#{doc_co1.tipo_compo_cod}"/>                      
+            </p:selectOneMenu>  
+            <br></br>
+             <br></br>
+             <p:selectBooleanCheckbox  id="esta_chek" itemLabel="ESTADO" value="#{bean_unidad_orga.unidad_orga_estado}" >
+                 <p:ajax  listener="#{bean_unidad_orga.cheketbox()}" />  
+              </p:selectBooleanCheckbox>
+                 <br></br>
+                 <br></br>
+                 <p:commandButton  id="guar_" update="tabl_unida_orga,Nom_uni,Nom_des,dir_ges_,esta_chek,dir_ges_nivel,dir_ges_nivel_cod" value="Guardar"  action="#{bean_unidad_orga.guradar()}" >
+                          </p:commandButton>  
+                 
+                 <p:commandButton  id="bora_" update="tabl_unida_orga,Nom_uni,Nom_des,dir_ges_,esta_chek,dir_ges_nivel,dir_ges_nivel_cod" value="Borrar"  action="#{bean_unidad_orga.borrar()}" >
+                          </p:commandButton>  
+       
+                 <p:commandButton  id="Cance" update="tabl_unida_orga,Nom_uni,Nom_des,dir_ges_,esta_chek,dir_ges_nivel,dir_ges_nivel_cod" value="Cancelar"  action="#{bean_unidad_orga.cancelar()}" >
+                          </p:commandButton>
+                                           
+             </p:panel>
+            <p:dataTable   id="tabl_unida_orga" binding="#{bean_unidad_orga.tabla}"  var="uni_orga" value="#{bean_unidad_orga.obj_unidad_orga.list_direc_gest}"   paginator="true" rows="10"  style="width:80%" >                     
+                       
+                 <p:column headerText="selec"    style="width:5%;" >
+                     <h:commandLink action="#{bean_unidad_orga.selec()}">
+                ... 
+                </h:commandLink>
+               
+                 </p:column>
+                
+                <p:column headerText="NIVEL SUPERIOR" filterBy="#{uni_orga.unidad_orga_ref_nivel_desc}"  style="vertical-align: top; font-size:11px"  width="5" >
+                    <h:outputText value="#{uni_orga.unidad_orga_ref_nivel_desc}" />                
+                        </p:column> 
+                
+                 <p:column headerText="UNIDAD ORGANIZACIONAL" filterBy="#{uni_orga.unidad_orga_nom}"  style="vertical-align: top; font-size:11px" width="30" >
+                            <b><h:outputText value="#{uni_orga.unidad_orga_nom}" /> </b>                          
+                        </p:column>
+                   
+                        <p:column headerText="DESCRIPCIÓN" filterBy="#{uni_orga.unidad_orga_desc}" style="vertical-align: top; font-size:11px"  width="10" >
+                            <h:outputText value="#{uni_orga.unidad_orga_desc}" />                
+                        </p:column>
+                             
+                                         
+                        <p:column headerText="TIPO DE ACTIVIDAD" filterBy="#{uni_orga.tipo_compo_des}" style="vertical-align: top; font-size:11px"  width="5" >
+                            <h:outputText value="#{uni_orga.tipo_compo_des}" />                
+                        </p:column>  
+                
+                 
+                        
+                
+                    </p:dataTable>               
+               <br></br>
+        </h:form>
+    </body>
+</html>

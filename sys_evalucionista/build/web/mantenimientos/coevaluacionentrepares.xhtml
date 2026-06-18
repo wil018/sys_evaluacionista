@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://java.sun.com/jsf/core"> 
+      
+ 
+    <h:head>
+        <title>REGISTRO ENTRE PARES</title>
+        <a href="/sys_evaluacion_ista">PAGINA PRINCIPAL</a>   
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link href="estilos/estilo_coevaluacion.css" rel="stylesheet" type="text/css"/>
+         <p:messages id="messages" showDetail="true" closable="true">
+            <p:growl id="msgs" showDetail="true" />
+            <p:autoUpdate />
+            </p:messages>
+    </h:head>
+    
+       <h:graphicImage  width="150" height="100"  style="float:right;" library="imagenes" name="2.png"  />
+   
+    <body>
+        
+  <div class="container weell2" id="contenedor2"> 
+       
+      <h:form id="registro"  style="width:100%; font-size:12px"  > 
+       <center> <h1>REGISTRO DE PAR PARA EVALUACIÓN ENTRE PARES</h1></center> 
+          <br></br>
+          <div id="contenedor"> 
+              <center>
+             <p:outputLabel  value="USUARIO: " />  
+             <p:inputText    style="width: 90px; "  id="Cedula" value="#{bean_profe_coeva.cedula}"/>
+             &nbsp;
+             <p:outputLabel for="date" value="FECHA: " />
+             <p:inputMask id="date" value="#{bean_profe_coeva.fecha_naci}" mask="99/99/9999"/>  
+             <p:commandButton   action="#{bean_profe_coeva.buscar_cedula_fecha()}" update="periodo_eval,encon_cedula" disabled="#{bean_profe_coeva.estado_buscar}"     id="encon_cedula" value="Buscar Docente" > 
+            </p:commandButton>
+               <br></br>
+          </center>
+               <left>
+            <p:outputLabel  value="Periodo: " />  
+            <p:selectOneMenu id="periodo_eval" disabled="#{bean_profe_coeva.periodo_estado}" value="#{bean_profe_coeva.peri_cod}"  effect="fold" filter="true"  >
+            <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />
+            <f:selectItems value="#{auto_evaluacion_config.obj_perio_eval.list_periodo}" var="com" itemLabel="#{com.perio_nom}  " itemValue="#{com.perio_cod}"/>            
+             <p:ajax update="tabla1,periodo,Guardar_to,periodo_eval" listener="#{bean_profe_coeva.cargar_datos_unida_orga()}" event="change"/>
+             </p:selectOneMenu> 
+              <br></br>
+               <br></br>
+         <!--   
+                <br></br>
+               <br></br> -->
+            <p:outputLabel  value="Carreras: " />  
+            <p:selectOneMenu id="periodo" value="#{bean_profe_coeva.cod_periodo_car}"  disabled="#{bean_profe_coeva.carreras_estado}" effect="fold" filter="true"  >
+            <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />
+            <f:selectItems value="#{bean_profe_coeva.obj_carrera.lis_peri_mate}" var="com" itemLabel="#{com.nom_carrera} - #{com.fech_ini} / #{com.fecha_fin} " itemValue="#{com.cod_periodo}"/>            
+            <p:ajax update="tabla1,Guardar_to" listener="#{bean_profe_coeva.carreras()}" event="change"/>
+            </p:selectOneMenu> 
+                  </left>
+                </div>
+              <br></br>
+                 <br></br>
+                 <center> 
+         <p:dataTable   id="tabla1" var="com" value="#{bean_profe_coeva.obj_pefe_carrera.lis_peri_mate_coeval}"   style="width:90%"  >
+         <p:column headerText="Docente Evaluado" style="vertical-align: top; font-size:18px"  width="100" >
+         <center> <b><h:outputText value="#{com.per_primerapellido} #{com.per_segundoapellido} #{com.per_primernombre} #{com.per_segundonombre}" /> </b> </center>                          
+         </p:column>
+         <p:column headerText="Docente Evaluador" style="vertical-align: top; font-size:18px" width="100" >
+         <p:selectOneMenu id="console" value="#{com.profe_cod_evaluado}" effect="fold" filter="true">
+         <f:selectItem itemLabel="Seleccionar una Opcion" itemValue="" />
+         <f:selectItem itemLabel="No Evalua" itemValue="0" />
+         <f:selectItems value="#{bean_profe_coeva.lis_data_profes}" var="com1" itemLabel="#{com1.apes_noms}" itemValue="#{com1.profe_codigo}"/>                      
+         </p:selectOneMenu>
+         </p:column>
+        </p:dataTable>
+                     </center>
+                 <br> </br>
+            <center> 
+                <p:commandButton id="Guardar_to" disabled="#{bean_profe_coeva.boton_guardar}"  update="Guardar_to,tabla1,periodo" action="#{bean_profe_coeva.guradar_coevalu()}" value="Guardar y Siguiente"> </p:commandButton>       
+      </center>
+    
+      
+      </h:form>   
+        
+  </div>
+    </body>
+</html>
